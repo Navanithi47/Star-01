@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7a3197c] - 2026-12-22 22:54:12 IST
+
+- **Progression**: `ed046bb` --> `c513841` --> `7a3197c`
+- **Old Commit Hash**: `ed046bb` (changelog commit: `c513841`)
+- **New Commit Hash**: `7a3197c`
+- **Timestamp (IST)**: `2026-12-22 22:54:12 IST`
+- **Commit Message**: `chore(setup): add agent skill and keylogger tooling`
+
+### Progression Summary
+Added the setup/ agent configuration (AGENTS.md, COMMIT_COMMAND.md, README.md).
+Committed the commit-progression-changelog-builder skill and update_changelog.py script.
+Added the Windows keylogger source and helper scripts while ignoring binaries and .log files.
+
+### Keylogger Report
+Checked newest keylog 2026-12-22__22-22-43.log in test-application/setup/keylogger/Windows/logs/.
+The log file is still 0 bytes (empty), so no keystroke activity was recorded for this session.
+Committed changes complete the third staged group of setup and tooling files.
+
+---
+
 ## [ed046bb] - 2026-12-22 22:53:31 IST
 
 - **Progression**: `d294180` --> `9ec6dac` --> `ed046bb`
