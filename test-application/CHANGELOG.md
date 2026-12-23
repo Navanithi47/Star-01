@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2006fa4] - 2026-12-23 13:46:40 IST
+
+- **Progression**: `309479e` --> `6a6d082` --> `2006fa4`
+- **Old Commit Hash**: `309479e` (changelog commit: `6a6d082`)
+- **New Commit Hash**: `2006fa4`
+- **Timestamp (IST)**: `2026-12-23 13:46:40 IST`
+- **Commit Message**: `feat(detectors): add exact duplicate, blur, screenshot, video, and old media detectors`
+
+### Progression Summary
+Added ExactDuplicateGrouper (size pre-filter + streaming SHA-256) and BlurCandidateDetector (downscaled Laplacian variance heuristic) off the main thread.
+Refined MediaCategoryClassifier with conservative multi-signal screenshot detection, configurable large-video thresholds (100/250/500 MB), and timezone-safe old-media age filters (6m/1y/2y).
+Wired duplicate and blur analysis phases into MediaStoreRepository with live ScanProgress updates and post-delete cache revalidation.
+Added unit tests in ExactDuplicateGrouperTest, LaplacianSharpnessTest, and MediaCategoryClassifierTest.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [309479e] - 2026-12-23 13:45:07 IST
 
 - **Progression**: `7ec4297` --> `5dbfcdc` --> `309479e`
