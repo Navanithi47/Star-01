@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5dcb304] - 2026-12-23 10:36:38 IST
+
+- **Progression**: `b14b7f4` --> `9bdf454` --> `5dcb304`
+- **Old Commit Hash**: `b14b7f4` (changelog commit: `9bdf454`)
+- **New Commit Hash**: `5dcb304`
+- **Timestamp (IST)**: `2026-12-23 10:36:38 IST`
+- **Commit Message**: `feat(permissions): implement version-aware media permission onboarding`
+
+### Progression Summary
+Declared only photo/video permissions in AndroidManifest.xml (READ_EXTERNAL_STORAGE maxSdk=32, READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, READ_MEDIA_VISUAL_USER_SELECTED).
+Added pure Kotlin MediaPermissionResolver and AndroidMediaPermissions with ON_RESUME refresh and App Settings intent.
+Updated OnboardingScreen to explain why media access is needed and handle NOT_REQUESTED, GRANTED, LIMITED, DENIED, and PERMANENTLY_DENIED states.
+Added MediaPermissionResolverTest and MANUAL_TEST_CHECKLIST.md covering Android 8-14+ states.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 Prompt 6 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [b14b7f4] - 2026-12-23 10:30:30 IST
 
 - **Progression**: `afe6d97` --> `ee6ed5a` --> `b14b7f4`
