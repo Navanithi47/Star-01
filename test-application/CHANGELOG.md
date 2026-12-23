@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [98596d6] - 2026-12-23 10:24:15 IST
+
+- **Progression**: `46cfb5c` --> `65e58a1` --> `98596d6`
+- **Old Commit Hash**: `46cfb5c` (changelog commit: `65e58a1`)
+- **New Commit Hash**: `98596d6`
+- **Timestamp (IST)**: `2026-12-23 10:24:15 IST`
+- **Commit Message**: `feat(domain): add MVVM boundaries, core models, classifier, and unit tests`
+
+### Progression Summary
+Defined pure Kotlin domain models: MediaCategory, MediaItem, DuplicateGroup, StorageBreakdown, ScanSummary, and CleanupSelection.
+Added FileSizeFormatter (SI/binary bytes and durations), ClassificationThresholds, and MediaCategoryClassifier.
+Defined MediaRepository and PreferencesRepository interfaces with zero fake scan data in production code.
+Added unit tests covering formatting, model helpers, and category classification rules.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 Prompt 3 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [46cfb5c] - 2026-12-23 10:22:50 IST
 
 - **Progression**: `d5beb09` --> `f7ef914` --> `46cfb5c`
