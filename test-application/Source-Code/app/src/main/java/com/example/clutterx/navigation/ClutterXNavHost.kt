@@ -35,6 +35,9 @@ fun ClutterXNavHost(
                         launchSingleTop = true
                     }
                 },
+                onOpenPrivacy = {
+                    navController.navigate(ClutterXDestination.AboutPrivacy.route)
+                },
                 onNavigateBack = if (navController.previousBackStackEntry != null) {
                     { navController.popBackStack() }
                 } else {
