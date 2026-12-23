@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">ClutterX</string>
     <string name="app_tagline">Less Clutter. More Space.</string>
+    <string name="home_placeholder_message">Project foundation ready. Media permissions and on-device scanning are not connected yet.</string>
 </resources>
