@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d716396] - 2026-12-23 21:21:25 IST
+
+- **Progression**: `18ee169` --> `56bb310` --> `d716396`
+- **Old Commit Hash**: `18ee169` (changelog commit: `56bb310`)
+- **New Commit Hash**: `d716396`
+- **Timestamp (IST)**: `2026-12-23 21:21:25 IST`
+- **Commit Message**: `chore(agents): register commit-progression-changelog-builder skill at root`
+
+### Progression Summary
+Registered commit-progression-changelog-builder in .agents/skills.json at the workspace root.
+Allows Antigravity sessions started anywhere in the repository to discover the skill without duplicating files.
+
+### Keylogger Report
+Newest log is 2026-12-23__15-37-41.log in test-application/setup/keylogger/Windows/logs/.
+Did not inspect or fabricate contents beyond file presence for this config commit.
+
+---
+
 ## [18ee169] - 2026-12-23 14:18:30 IST
 
 - **Progression**: `c59eb48` --> `c19a9e1` --> `18ee169`
