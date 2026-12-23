@@ -1,9 +1,9 @@
 package com.example.clutterx.ui.screens
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.padding
 import com.example.clutterx.domain.model.MediaCategory
 import com.example.clutterx.ui.components.ClutterXScreenContainer
 import com.example.clutterx.ui.components.ClutterXStateShell
@@ -23,8 +23,8 @@ fun CategoryDetailsScreen(
         )
     } else {
         ScreenContentState.Empty(
-            title = "No items loaded yet",
-            message = "${category.description}\n\nPlaceholder screen — real device media will appear here after scanning is implemented."
+            title = "${category.displayName}: Coming soon",
+            message = "${category.description}\n\nThis category's full detector/review flow is not implemented yet. ClutterX will only show real, reviewable results here once the detector is connected. No files are selected or deleted automatically."
         )
     }
 
@@ -32,7 +32,7 @@ fun CategoryDetailsScreen(
         topBar = {
             ClutterXTopBar(
                 title = category?.displayName ?: "Category Details",
-                subtitle = "Placeholder view",
+                subtitle = "Not implemented yet",
                 onNavigateBack = onNavigateBack
             )
         }

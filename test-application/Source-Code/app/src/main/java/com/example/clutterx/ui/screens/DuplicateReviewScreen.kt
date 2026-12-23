@@ -13,15 +13,15 @@ import com.example.clutterx.ui.components.ScreenContentState
 fun DuplicateReviewScreen(
     onNavigateBack: () -> Unit,
     state: ScreenContentState = ScreenContentState.Empty(
-        title = "No duplicate groups yet",
-        message = "Placeholder screen — duplicate photo detection and side-by-side comparison will appear here once on-device analysis is implemented. No files are ever deleted automatically."
+        title = "Duplicate review: Coming soon",
+        message = "Exact duplicate detection and the review flow are not connected yet. When implemented, ClutterX will group only confirmed duplicates, show sizes/dates, and require your explicit confirmation before any deletion. No files are selected or deleted automatically."
     )
 ) {
     Scaffold(
         topBar = {
             ClutterXTopBar(
                 title = "Duplicate Review",
-                subtitle = "Placeholder view",
+                subtitle = "Not implemented yet",
                 onNavigateBack = onNavigateBack
             )
         }

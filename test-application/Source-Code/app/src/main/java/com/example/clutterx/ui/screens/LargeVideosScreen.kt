@@ -13,15 +13,15 @@ import com.example.clutterx.ui.components.ScreenContentState
 fun LargeVideosScreen(
     onNavigateBack: () -> Unit,
     state: ScreenContentState = ScreenContentState.Empty(
-        title = "No large videos loaded yet",
-        message = "Placeholder screen — videos exceeding your size threshold will be listed here once MediaStore scanning is implemented."
+        title = "Large videos: Coming soon",
+        message = "Large-video detection and review are not connected yet. When implemented, ClutterX will list real videos above your chosen threshold with size/date/duration and will never select or delete anything automatically."
     )
 ) {
     Scaffold(
         topBar = {
             ClutterXTopBar(
                 title = "Large Videos",
-                subtitle = "Placeholder view",
+                subtitle = "Not implemented yet",
                 onNavigateBack = onNavigateBack
             )
         }

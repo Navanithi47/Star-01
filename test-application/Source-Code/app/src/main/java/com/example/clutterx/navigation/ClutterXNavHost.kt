@@ -15,10 +15,12 @@ import com.example.clutterx.ui.screens.LargeVideosScreen
 import com.example.clutterx.ui.screens.OnboardingScreen
 import com.example.clutterx.ui.screens.ScanResultsScreen
 import com.example.clutterx.ui.screens.SettingsScreen
+import com.example.clutterx.ui.viewmodel.ScanViewModel
 
 @Composable
 fun ClutterXNavHost(
     navController: NavHostController,
+    scanViewModel: ScanViewModel,
     startDestination: String = ClutterXDestination.Home.route,
     modifier: Modifier = Modifier
 ) {
@@ -48,6 +50,7 @@ fun ClutterXNavHost(
 
         composable(route = ClutterXDestination.Home.route) {
             HomeScreen(
+                viewModel = scanViewModel,
                 onOpenScanResults = {
                     navController.navigate(ClutterXDestination.ScanResults.route) {
                         popUpTo(ClutterXDestination.Home.route) { saveState = true }
@@ -69,6 +72,7 @@ fun ClutterXNavHost(
 
         composable(route = ClutterXDestination.ScanResults.route) {
             ScanResultsScreen(
+                viewModel = scanViewModel,
                 onOpenCategory = { category ->
                     navController.navigate(ClutterXDestination.CategoryDetails.createRoute(category))
                 },
