@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5e311f4] - 2026-12-23 13:48:43 IST
+
+- **Progression**: `2006fa4` --> `efa5bef` --> `5e311f4`
+- **Old Commit Hash**: `2006fa4` (changelog commit: `efa5bef`)
+- **New Commit Hash**: `5e311f4`
+- **Timestamp (IST)**: `2026-12-23 13:48:43 IST`
+- **Commit Message**: `feat(data,media): add preferences, SAF folder scanner, and safe deletion workflow`
+
+### Progression Summary
+Added SharedPreferencesRepository and ThemePreference for offline-first storage of thresholds, theme, onboarding, and SAF tree URIs.
+Added SafFolderScanner to scan only user-granted ACTION_OPEN_DOCUMENT_TREE folders via DocumentsContract.
+Added DeleteMediaUseCase, AndroidMediaDeleter (MediaStore.createDeleteRequest on API 30+ and DocumentsContract.deleteDocument for SAF), and DeleteMediaUseCaseTest.
+Wired preferences, SAF scanning, duplicate/blur detectors, and deletion into AppContainer and MediaStoreRepository.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [2006fa4] - 2026-12-23 13:46:40 IST
 
 - **Progression**: `309479e` --> `6a6d082` --> `2006fa4`
