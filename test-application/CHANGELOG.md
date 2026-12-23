@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [18ee169] - 2026-12-23 14:18:30 IST
+
+- **Progression**: `c59eb48` --> `c19a9e1` --> `18ee169`
+- **Old Commit Hash**: `c59eb48` (changelog commit: `c19a9e1`)
+- **New Commit Hash**: `18ee169`
+- **Timestamp (IST)**: `2026-12-23 14:18:30 IST`
+- **Commit Message**: `feat(backend): add cleanup history persistence and device storage provider`
+
+### Progression Summary
+Added CleanupRecord, DeviceStorageInfo, CleanupHistoryRepository, and SharedPrefsCleanupHistoryRepository with JSON persistence.
+Added DeviceStorageProvider using Android StatFs to read overall device storage capacity and free space.
+Wired cleanup history recording into AppContainer, CleanupViewModel, and ClutterXApp.
+Added CleanupRecordTest covering DeviceStorageInfo and CleanupRecord formatting.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [c59eb48] - 2026-12-23 13:55:32 IST
 
 - **Progression**: `4566cc0` --> `dc13df9` --> `c59eb48`
