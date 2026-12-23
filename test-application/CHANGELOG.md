@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b14b7f4] - 2026-12-23 10:30:30 IST
+
+- **Progression**: `afe6d97` --> `ee6ed5a` --> `b14b7f4`
+- **Old Commit Hash**: `afe6d97` (changelog commit: `ee6ed5a`)
+- **New Commit Hash**: `b14b7f4`
+- **Timestamp (IST)**: `2026-12-23 10:30:30 IST`
+- **Commit Message**: `feat(nav): add 8-screen typed navigation and bottom bar shell`
+
+### Progression Summary
+Added typed routes for Onboarding, Home, Scan Results, Category Details, Duplicate Review, Large Videos, Settings, and About & Privacy.
+Added bottom NavigationBar exclusively for main destinations (Home, Results, Settings) with state-preserving tab switching.
+Added shared ScreenContentState/ClutterXStateShell supporting Loading, Empty, Error, and Ready states across all 8 screens.
+Used clearly labelled placeholder states with zero fake device data, replaced HomePlaceholderScreen, and added NavigationRoutesTest.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 Prompt 5 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [afe6d97] - 2026-12-23 10:26:54 IST
 
 - **Progression**: `98596d6` --> `faaf912` --> `afe6d97`
