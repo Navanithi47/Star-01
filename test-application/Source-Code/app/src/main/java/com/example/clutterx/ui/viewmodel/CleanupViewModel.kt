@@ -5,9 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.clutterx.data.MediaStoreRepository
+import com.example.clutterx.domain.model.CleanupRecord
 import com.example.clutterx.domain.model.CleanupSelection
 import com.example.clutterx.domain.model.DuplicateGroup
 import com.example.clutterx.domain.model.MediaItem
+import com.example.clutterx.domain.repository.CleanupHistoryRepository
 import com.example.clutterx.domain.repository.MediaRepository
 import com.example.clutterx.domain.usecase.DeleteMediaUseCase
 import com.example.clutterx.domain.usecase.DeletionOutcome
@@ -28,6 +30,7 @@ data class CleanupUiState(
     val isDeleting: Boolean = false,
     val pendingBatch: ValidatedDeleteBatch? = null,
     val lastOutcome: DeletionOutcome? = null,
+    val cleanupHistory: List<CleanupRecord> = emptyList(),
     val guardMessage: String? = null
 ) {
     val selectedItems: List<MediaItem>
@@ -48,7 +51,8 @@ class CleanupViewModel(
     private val mediaRepository: MediaRepository,
     private val deleteMediaUseCase: DeleteMediaUseCase,
     private val mediaDeleter: AndroidMediaDeleter,
-    private val mediaStoreRepository: MediaStoreRepository? = null
+    private val mediaStoreRepository: MediaStoreRepository? = null,
+    private val cleanupHistoryRepository: CleanupHistoryRepository? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CleanupUiState())
@@ -70,6 +74,13 @@ class CleanupViewModel(
                         duplicateGroups = groups,
                         selection = prunedSelection
                     )
+                }
+            }
+        }
+        cleanupHistoryRepository?.let { repo ->
+            viewModelScope.launch {
+                repo.observeHistory().collect { records ->
+                    _uiState.update { it.copy(cleanupHistory = records) }
                 }
             }
         }
@@ -176,6 +187,12 @@ class CleanupViewModel(
                 val outcome = deleteMediaUseCase.executeValidatedDeletion(batch)
                 val removedIds = outcome.deletedIds + outcome.skippedIds
                 mediaStoreRepository?.updateCachedScanAfterDeletion(removedIds)
+                if (outcome.deletedIds.isNotEmpty()) {
+                    cleanupHistoryRepository?.recordCleanup(
+                        itemsDeleted = outcome.deletedIds.size,
+                        bytesRecovered = outcome.reclaimedBytes
+                    )
+                }
                 _uiState.update {
                     it.copy(
                         isDeleting = false,
@@ -234,6 +251,12 @@ class CleanupViewModel(
             val totalReclaimed = msReclaimed + safOutcome.reclaimedBytes
 
             mediaStoreRepository?.updateCachedScanAfterDeletion(allDeleted + allSkipped)
+            if (allDeleted.isNotEmpty()) {
+                cleanupHistoryRepository?.recordCleanup(
+                    itemsDeleted = allDeleted.size,
+                    bytesRecovered = totalReclaimed
+                )
+            }
 
             val summary = buildString {
                 append("Deleted ${allDeleted.size} item(s)")
@@ -264,7 +287,8 @@ class CleanupViewModelFactory(
     private val mediaRepository: MediaRepository,
     private val deleteMediaUseCase: DeleteMediaUseCase,
     private val mediaDeleter: AndroidMediaDeleter,
-    private val mediaStoreRepository: MediaStoreRepository? = null
+    private val mediaStoreRepository: MediaStoreRepository? = null,
+    private val cleanupHistoryRepository: CleanupHistoryRepository? = null
 ) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -273,7 +297,8 @@ class CleanupViewModelFactory(
                 mediaRepository = mediaRepository,
                 deleteMediaUseCase = deleteMediaUseCase,
                 mediaDeleter = mediaDeleter,
-                mediaStoreRepository = mediaStoreRepository
+                mediaStoreRepository = mediaStoreRepository,
+                cleanupHistoryRepository = cleanupHistoryRepository
             ) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")

@@ -3,6 +3,8 @@ package com.example.clutterx
 import android.content.Context
 import com.example.clutterx.data.MediaStoreRepository
 import com.example.clutterx.data.SharedPreferencesRepository
+import com.example.clutterx.data.SharedPrefsCleanupHistoryRepository
+import com.example.clutterx.domain.repository.CleanupHistoryRepository
 import com.example.clutterx.domain.repository.MediaRepository
 import com.example.clutterx.domain.repository.PreferencesRepository
 import com.example.clutterx.domain.usecase.DeleteMediaUseCase
@@ -24,6 +26,8 @@ class AppContainer(context: Context) {
     val dispatchers: DispatcherProvider = DefaultDispatcherProvider()
 
     val preferencesRepository: PreferencesRepository = SharedPreferencesRepository(appContext)
+    val cleanupHistoryRepository: CleanupHistoryRepository =
+        SharedPrefsCleanupHistoryRepository(appContext)
 
     private val scanner = MediaStoreScanner(appContext.contentResolver)
     private val safFolderScanner = SafFolderScanner(appContext.contentResolver)

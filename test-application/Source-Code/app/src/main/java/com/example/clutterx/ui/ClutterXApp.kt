@@ -50,7 +50,8 @@ fun ClutterXApp() {
             mediaRepository = container.mediaRepository,
             deleteMediaUseCase = container.deleteMediaUseCase,
             mediaDeleter = container.mediaDeleter,
-            mediaStoreRepository = container.mediaStoreRepository
+            mediaStoreRepository = container.mediaStoreRepository,
+            cleanupHistoryRepository = container.cleanupHistoryRepository
         )
     )
     val settingsViewModel: SettingsViewModel = viewModel(
