@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7ec4297] - 2026-12-23 10:39:41 IST
+
+- **Progression**: `5dcb304` --> `9c1eb52` --> `7ec4297`
+- **Old Commit Hash**: `5dcb304` (changelog commit: `9c1eb52`)
+- **New Commit Hash**: `7ec4297`
+- **Timestamp (IST)**: `2026-12-23 10:39:41 IST`
+- **Commit Message**: `feat(media): add chunked MediaStore scanner and repository`
+
+### Progression Summary
+Added ScanProgress and observeScanProgress() to the MediaRepository interface.
+Added MediaRowMapper to validate rows, handle missing metadata, and exclude hidden/private directories (Android/data, Android/obb, dot-folders).
+Added MediaStoreScanner with API 30+ Bundle pagination, chunked API 26-29 iteration, CancellationSignal wired to coroutine Job, and graceful error handling.
+Added MediaStoreRepository running scans off the main thread on dispatchers.io with unit tests in MediaRowMapperTest.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 Prompt 7 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [5dcb304] - 2026-12-23 10:36:38 IST
 
 - **Progression**: `b14b7f4` --> `9bdf454` --> `5dcb304`
