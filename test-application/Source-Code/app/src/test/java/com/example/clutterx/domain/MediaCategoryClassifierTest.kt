@@ -34,12 +34,14 @@ class MediaCategoryClassifierTest {
 
     @Test
     fun detectsScreenshotsFromNameOrPath() {
-        val fromName = media(name = "Screenshot_20261223.png", mime = "image/png")
         val fromPath = media(name = "capture.png", mime = "image/png", relativePath = "Pictures/Screenshots/")
+        val fromNamePng = media(name = "Screenshot_20261223.png", mime = "image/png", relativePath = "Pictures/", bucket = "Pictures")
+        val cameraPhotoNamedScreenshot = media(name = "Screenshot_trip.jpg", mime = "image/jpeg", relativePath = "DCIM/Camera/", bucket = "Camera")
         val videoNamedScreenshot = media(name = "Screenshot_clip.mp4", mime = "video/mp4")
 
-        assertTrue(MediaCategoryClassifier.isScreenshot(fromName))
         assertTrue(MediaCategoryClassifier.isScreenshot(fromPath))
+        assertTrue(MediaCategoryClassifier.isScreenshot(fromNamePng))
+        assertFalse(MediaCategoryClassifier.isScreenshot(cameraPhotoNamedScreenshot))
         assertFalse(MediaCategoryClassifier.isScreenshot(videoNamedScreenshot))
     }
 
