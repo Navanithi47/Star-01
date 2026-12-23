@@ -26,6 +26,7 @@ sealed class ClutterXDestination(val route: String) {
 
     data object DuplicateReview : ClutterXDestination("duplicate_review")
     data object LargeVideos : ClutterXDestination("large_videos")
+    data object CleanupReview : ClutterXDestination("cleanup_review")
     data object Settings : ClutterXDestination("settings")
     data object AboutPrivacy : ClutterXDestination("about_privacy")
 }

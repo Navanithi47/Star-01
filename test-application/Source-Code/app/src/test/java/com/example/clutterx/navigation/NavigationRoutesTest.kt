@@ -30,6 +30,7 @@ class NavigationRoutesTest {
         assertFalse(TopLevelDestination.isTopLevel(ClutterXDestination.CategoryDetails.route))
         assertFalse(TopLevelDestination.isTopLevel(ClutterXDestination.DuplicateReview.route))
         assertFalse(TopLevelDestination.isTopLevel(ClutterXDestination.LargeVideos.route))
+        assertFalse(TopLevelDestination.isTopLevel(ClutterXDestination.CleanupReview.route))
         assertFalse(TopLevelDestination.isTopLevel(ClutterXDestination.AboutPrivacy.route))
     }
 }

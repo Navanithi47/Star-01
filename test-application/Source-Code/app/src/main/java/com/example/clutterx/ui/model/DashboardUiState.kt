@@ -63,9 +63,6 @@ private fun buildCategoryCards(summary: ScanSummary?): List<CategoryCardUi> {
         val count = breakdown?.countFor(category)
         val hasData = summary?.hasScanData == true
         val subtitle = when {
-            !implemented && !hasData -> "Coming soon"
-            !implemented && hasData && (count ?: 0) == 0 -> "Coming soon • no metadata candidates detected"
-            !implemented && hasData -> "Coming soon • ${count ?: 0} metadata candidate(s)"
             hasData -> "${count ?: 0} item(s)"
             else -> "Scan to see results"
         }
@@ -91,13 +88,11 @@ private fun buildCategoryCards(summary: ScanSummary?): List<CategoryCardUi> {
         )
     }
 
-    // Category detectors/review flows are not fully implemented yet (Prompts 11-20).
-    // Breakdown counts/sizes come from real metadata classification when a scan exists.
     return listOf(
-        card(MediaCategory.DUPLICATE_PHOTOS, implemented = false),
-        card(MediaCategory.BLURRY_IMAGES, implemented = false),
-        card(MediaCategory.SCREENSHOTS, implemented = false),
-        card(MediaCategory.LARGE_VIDEOS, implemented = false),
-        card(MediaCategory.OLD_MEDIA, implemented = false)
+        card(MediaCategory.DUPLICATE_PHOTOS, implemented = true),
+        card(MediaCategory.BLURRY_IMAGES, implemented = true),
+        card(MediaCategory.SCREENSHOTS, implemented = true),
+        card(MediaCategory.LARGE_VIDEOS, implemented = true),
+        card(MediaCategory.OLD_MEDIA, implemented = true)
     )
 }
