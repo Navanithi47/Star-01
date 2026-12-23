@@ -14,6 +14,7 @@ import com.example.clutterx.domain.repository.ScanProgress
 import com.example.clutterx.media.BlurCandidateAnalyzer
 import com.example.clutterx.media.ExactDuplicateGrouper
 import com.example.clutterx.media.MediaStoreScanner
+import com.example.clutterx.media.SafFolderScanner
 import com.example.clutterx.util.DefaultDispatcherProvider
 import com.example.clutterx.util.DispatcherProvider
 import kotlinx.coroutines.CancellationException
@@ -30,6 +31,7 @@ import kotlinx.coroutines.withContext
  */
 class MediaStoreRepository(
     private val scanner: MediaStoreScanner,
+    private val safFolderScanner: SafFolderScanner? = null,
     private val duplicateGrouper: ExactDuplicateGrouper? = null,
     private val blurAnalyzer: BlurCandidateAnalyzer? = null,
     private val preferencesRepository: PreferencesRepository? = null,
@@ -63,7 +65,26 @@ class MediaStoreRepository(
                     onProgress = { progress -> _scanProgress.value = progress }
                 )
 
-                val duplicateResult = duplicateGrouper?.findExactDuplicates(output.items) { processed, total, name ->
+                val safUris = preferencesRepository?.observeSafFolderUris()?.first().orEmpty()
+                val safItems = if (safFolderScanner != null && safUris.isNotEmpty()) {
+                    _scanProgress.value = ScanProgress(
+                        phase = "Scanning selected folders",
+                        processedItems = output.items.size,
+                        totalItems = null,
+                        isRunning = true
+                    )
+                    safFolderScanner.scanGrantedTrees(
+                        treeUriStrings = safUris,
+                        nowEpochSeconds = startedAtMillis / 1000L,
+                        thresholds = thresholds
+                    )
+                } else {
+                    emptyList()
+                }
+
+                val combinedItems = (output.items + safItems).distinctBy { it.contentUri }
+
+                val duplicateResult = duplicateGrouper?.findExactDuplicates(combinedItems) { processed, total, name ->
                     _scanProgress.value = ScanProgress(
                         phase = "Checking exact duplicates",
                         processedItems = processed,
@@ -78,7 +99,7 @@ class MediaStoreRepository(
                     ?.toSet()
                     ?: emptySet()
 
-                val blurScores = blurAnalyzer?.scoreImages(output.items) { processed, total, name ->
+                val blurScores = blurAnalyzer?.scoreImages(combinedItems) { processed, total, name ->
                     _scanProgress.value = ScanProgress(
                         phase = "Checking blurry candidates",
                         processedItems = processed,
@@ -89,7 +110,7 @@ class MediaStoreRepository(
                 } ?: emptyMap()
 
                 val nowSeconds = startedAtMillis / 1000L
-                val enrichedItems = output.items.map { item ->
+                val enrichedItems = combinedItems.map { item ->
                     val updatedCategories = MediaCategoryClassifier.classify(
                         item = item,
                         nowEpochSeconds = nowSeconds,
