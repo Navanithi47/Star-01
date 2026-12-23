@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4566cc0] - 2026-12-23 13:50:55 IST
+
+- **Progression**: `5e311f4` --> `c8ca360` --> `4566cc0`
+- **Old Commit Hash**: `5e311f4` (changelog commit: `c8ca360`)
+- **New Commit Hash**: `4566cc0`
+- **Timestamp (IST)**: `2026-12-23 13:50:55 IST`
+- **Commit Message**: `feat(ui): complete review screens, thumbnails, cleanup workflow, and settings`
+
+### Progression Summary
+Added memory-bounded on-device MediaThumbnail loader with 16 MB LRU cache.
+Added CleanupViewModel and SettingsViewModel wired through ClutterXApp with System/Light/Dark theme switching.
+Connected DuplicateReviewScreen, CategoryDetailsScreen (blurry/screenshots/old media), LargeVideosScreen, CleanupReviewScreen, and SettingsScreen (with SAF folder picker).
+Added CleanupReview route, updated DashboardUiState to mark all 5 categories live, and updated NavigationRoutesTest.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [5e311f4] - 2026-12-23 13:48:43 IST
 
 - **Progression**: `2006fa4` --> `efa5bef` --> `5e311f4`
