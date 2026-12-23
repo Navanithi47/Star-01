@@ -15,6 +15,24 @@ data class MediaScanResult(
 )
 
 /**
+ * Live progress snapshot emitted during chunked MediaStore scanning.
+ */
+data class ScanProgress(
+    val phase: String,
+    val processedItems: Int,
+    val totalItems: Int? = null,
+    val currentItemName: String? = null,
+    val isRunning: Boolean = true
+) {
+    val fraction: Float?
+        get() = if (totalItems != null && totalItems > 0) {
+            (processedItems.toFloat() / totalItems.toFloat()).coerceIn(0f, 1f)
+        } else {
+            null
+        }
+}
+
+/**
  * Result of a user-approved, system-confirmed media deletion request.
  */
 sealed class DeleteResult {
@@ -29,6 +47,7 @@ sealed class DeleteResult {
  * No fake or hard-coded scan results are provided in production code.
  */
 interface MediaRepository {
+    fun observeScanProgress(): Flow<ScanProgress?>
     fun observeLastScan(): Flow<MediaScanResult?>
     suspend fun scanDeviceMedia(isPartialAccess: Boolean = false): MediaScanResult
     suspend fun deleteApprovedItems(items: List<MediaItem>): DeleteResult
