@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [309479e] - 2026-12-23 13:45:07 IST
+
+- **Progression**: `7ec4297` --> `5dbfcdc` --> `309479e`
+- **Old Commit Hash**: `7ec4297` (changelog commit: `5dbfcdc`)
+- **New Commit Hash**: `309479e`
+- **Timestamp (IST)**: `2026-12-23 13:45:07 IST`
+- **Commit Message**: `feat(domain): add ScanMediaUseCase with concurrency guard and tests`
+
+### Progression Summary
+Added ScanMediaUseCase and ScanAggregator to coordinate MediaStore scans off the main thread.
+Prevented duplicate simultaneous scans via Mutex and wired cancelActiveScan() for safe cancellation and retry.
+Handled empty libraries, mid-scan SecurityException permission changes, query failures, and disappearing rows.
+Added ScanMediaUseCaseTest covering aggregation, deduplication, concurrency guard, cancellation, and failure recovery.
+
+### Keylogger Report
+Newest log remains 2026-12-22__23-01-19.log (3.0 KB, modified 2026-12-22 23:21:39).
+It records the prior evening's OpenCode troubleshooting session, not today's 2026-12-23 Prompt 8 work.
+No new keylogger session log exists for this commit.
+
+---
+
 ## [7ec4297] - 2026-12-23 10:39:41 IST
 
 - **Progression**: `5dcb304` --> `9c1eb52` --> `7ec4297`
